@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MYSTERIOUS WEBSITE??</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #ffeef6;
+    margin-top: 40px;
+  }
+  #topRow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+  }
+  #img1, #img2 { width: 120px; border-radius: 8px; }
+  #questionBox { margin-top: 20px; font-size: 20px; }
+  .btn {
+    font-size: 20px;
+    padding: 12px 22px;
+    margin: 12px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+  }
+  #startBtn { background: #ffd32a; }
+  #yesBtn { background: #7bed9f; }
+  #noBtn { background: #ff7b7b; }
+  #gif1,#gif2 { width: 300px; display: none; margin: 18px auto; }
+  #hdyText, #happyText { font-size: 28px; font-weight: 700; margin-top: 8px; display: none; }
+  #hdyText { color: #d62828; }
+  #happyText { color: #f9a825; }
+</style>
+</head>
+<body>
+
+<!-- START BUTTON -->
+<button id="startBtn" class="btn">START</button>
+
+<!-- MAIN CONTENT -->
+<div id="mainContent" style="display:none;">
+  <div id="topRow">
+    <h1 id="clickText">CLICK ME🤑🤑</h1>
+    <img id="img1" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfB3pt7hshd6kThBM2xA-Pd-R0mL-cP9znGw&usqp=CAU" alt="pic1">
+  </div>
+
+  <h2 id="questionBox">Click yes or else...</h2>
+  <button id="yesBtn" class="btn">YES😇</button>
+  <button id="noBtn" class="btn">NO😡</button>
+
+  <!-- YES GIF -->
+  <img id="gif1" src="https://media0.giphy.com/media/v1.Y2lkPTZjMDliOTUycXN3ZnpsbDRvenZ4d3JmN2k0dzZha2l0bmpwb3MxOG9sc3hnbm52NCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/PdKTOwHgOASGY/giphy.gif" alt="happy cat">
+  
+  <!-- Happy Birthday Text -->
+  <h2 id="happyText">🎉 Happy Birthday!! 🎉</h2>
+
+  <!-- NO GIF -->
+  <img id="gif2" src="https://media1.giphy.com/media/v1.Y2lkPTZjMDliOTUyeml0ZXR6bThzczZycnpuOXh0NTZobjhhZHFlZXRsYzYxZHEwZ21vZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/m8fyrgnXwXV5EHw6Lm/giphy.gif" alt="angry cat">
+  
+  <!-- NEW IMAGE for NO -->
+  <img id="img2" src="https://via.placeholder.com/120x120.png?text=New+Image" alt="new image" style="display:none; margin-top:12px;">
+  
+  <h2 id="hdyText">HOW DARE YOU!! 😡</h2>
+</div>
+
+<!-- AUDIO -->
+<audio id="startMusic" src="https://www.dropbox.com/scl/fi/hj4k2yx8t7oiownykdaqw/original-sound-Viral-Music-Hits_musicaldown.com_1764924392.mp3?rlkey=c6hi96yx5cwkvhdphuprid38a&st=59baxw0q&dl=1" loop></audio>
+<audio id="sound2" src="https://www.dropbox.com/scl/fi/xag0wxgnmcy9hifyiyy4p/Roblox-Angry-Sound-Effect.mp3?rlkey=rpqe62630iwjtqpxgom6bmuv4&st=cwnrl9rd&dl=1"></audio>
+<audio id="sound3" src="https://www.dropbox.com/scl/fi/sbd4bgp29gn3h2vms5l6h/music.mp3?rlkey=etb29rgz7pn2wg7j22qi8tc3i&st=gvi3qv3v&dl=1"></audio>
+
+<script>
+const startBtn = document.getElementById('startBtn');
+const mainContent = document.getElementById('mainContent');
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const gif1 = document.getElementById('gif1');
+const gif2 = document.getElementById('gif2');
+const img1 = document.getElementById('img1');
+const img2 = document.getElementById('img2');
+const hdy = document.getElementById('hdyText');
+const happyText = document.getElementById('happyText');
+const clickText = document.getElementById('clickText');
+const questionBox = document.getElementById('questionBox');
+
+const startMusic = document.getElementById('startMusic');
+const sound2 = document.getElementById('sound2'); // NO
+const sound3 = document.getElementById('sound3'); // YES
+
+let noFlashTimeout;
+
+// START BUTTON
+startBtn.addEventListener('click', () => {
+  startBtn.style.display = 'none';
+  mainContent.style.display = 'block';
+  startMusic.currentTime = 0;
+  startMusic.play();
+});
+
+// YES CLICK
+yesBtn.addEventListener('click', () => {
+  clickText.style.display = 'none';
+  img1.style.display = 'none';
+  yesBtn.style.display = 'none';
+  noBtn.style.display = 'none';
+  questionBox.style.display = 'none';
+  hdy.style.display = 'none';
+
+  startMusic.pause();
+  startMusic.currentTime = 0;
+
+  gif1.style.display = 'block';
+  happyText.style.display = 'block'; // show Happy Birthday text
+  sound3.currentTime = 0;
+  sound3.play();
+});
+
+// NO CLICK
+noBtn.addEventListener('click', () => {
+  clickText.style.display = 'none';
+  img1.style.display = 'none';
+  yesBtn.style.display = 'none';
+  noBtn.style.display = 'none';
+  questionBox.style.display = 'none';
+  happyText.style.display = 'none';
+
+  sound2.currentTime = 0;
+  sound2.play();
+
+  gif2.style.display = 'block';
+  hdy.style.display = 'block';
+  img2.style.display = 'block';
+
+  clearTimeout(noFlashTimeout);
+  noFlashTimeout = setTimeout(() => {
+    gif2.style.display = 'none';
+    hdy.style.display = 'none';
+    img1.style.display = 'block';
+    yesBtn.style.display = 'inline-block';
+    noBtn.style.display = 'inline-block';
+    questionBox.style.display = 'block';
+    img2.style.display = 'none';
+    clickText.style.display = 'block';
+  }, 1500);
+});
+</script>
+
+</body>
+</html>
